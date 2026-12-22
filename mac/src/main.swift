@@ -10,7 +10,8 @@ struct Clip: Decodable {
 
 final class Pet: NSImageView {
     var clips: [String: Clip]
-    let exits: [String:[String]]
+    var exits: [String:[String]]
+    var originalSpeech = true
     var hovering = false
     var pictures = [String:NSImage]()
     var timer: DispatchSourceTimer?
@@ -63,10 +64,11 @@ final class Pet: NSImageView {
             pictures[key] = NSImage(cgImage:sprite,size:NSSize(width:192,height:208))
         }
         try loadDance(resources)
+        try loadSpeech(resources)
         if CommandLine.arguments.contains("--preview") {
-            let data = try JSONEncoder().encode(offsets)
-            try data.write(to:URL(fileURLWithPath:"work/choreo/offsets.json"))
-            try JSONEncoder().encode(clips["dance"]!.delays).write(to:URL(fileURLWithPath:"work/choreo/delays.json"))
+            for name in ["talk","dance","idle"] {
+                try JSONEncoder().encode(clips[name]!.delays).write(to:URL(fileURLWithPath:"work/original/"+name+".json"))
+            }
         }
     }
 
@@ -199,13 +201,14 @@ final class Pet: NSImageView {
 
     override func rightMouseDown(with event: NSEvent) {
         let menu = NSMenu()
-        let choices = [("讲道理","talk"),("跳一支舞","dance"),("循环跳舞","loop"),("休息","idle"),("打招呼","waving"),("蹦一下","jumping"),("摊手","waiting"),("打拍子","running"),("仔细看","review"),("泄气","failed"),("切换大小","resize"),("退出鼠鼠","quit")]
+        let choices = [("讲道理","talk"),("跳一支舞","dance"),("循环跳舞","loop"),("休息","idle"),("打招呼","waving"),("蹦一下","jumping"),("摊手","waiting"),("打拍子","running"),("仔细看","review"),("泄气","failed"),("原 GIF 讲解","original"),("5.0 讲解","classic"),("切换大小","resize"),("退出鼠鼠","quit")]
         for (label, action) in choices {
-            if action == "resize" || action == "quit" { menu.addItem(.separator()) }
+            if action == "original" || action == "resize" || action == "quit" { menu.addItem(.separator()) }
             let item = menu.addItem(withTitle: label, action: #selector(selectAction(_:)), keyEquivalent: "")
             item.target = self
             item.representedObject = action
             if action == "loop" && repeatDance { item.state = .on }
+            if action == (originalSpeech ? "original":"classic") { item.state = .on }
         }
         NSMenu.popUpContextMenu(menu, with: event, for: self)
     }
@@ -214,6 +217,10 @@ final class Pet: NSImageView {
         guard let action = sender.representedObject as? String else { return }
         switch action {
         case "quit": NSApp.terminate(nil)
+        case "original","classic":
+            useSpeech(original:action == "original")
+            repeatDance = false
+            play("talk")
         case "resize":
             guard let window else { return }
             let factor: CGFloat = window.frame.width > 150 ? 0.66 : 1
@@ -273,7 +280,7 @@ if CommandLine.arguments.contains("--check") {
         reset()
         pet.play(name)
         let clip = pet.clips[name]!
-        let dest = URL(fileURLWithPath:"work/choreo/review/"+name)
+        let dest = URL(fileURLWithPath:"work/original/review/"+name)
         if CommandLine.arguments.contains("--preview") {
             try FileManager.default.createDirectory(at:dest,withIntermediateDirectories:true)
         }
@@ -320,6 +327,44 @@ if CommandLine.arguments.contains("--check") {
     precondition(!pet.dragging && pet.state == "dance")
     pet.selectAction(item)
     precondition(!pet.repeatDance && pet.state == "talk")
+    for style in ["original","classic","original"] {
+        reset()
+        pet.setHover(true)
+        item.representedObject = style
+        pet.selectAction(item)
+        settle()
+        let talk = pet.clips["talk"]!
+        let idle = pet.clips["idle"]!
+        precondition(talk.files.count == (style == "original" ? 107:118))
+        precondition(talk.duration == 13400 && pet.clips["dance"]!.duration == 11140)
+        if style == "original" {
+            precondition(Set(talk.files).count == 107 && talk.delays.first == 720)
+            precondition(talk.files.first == idle.files.first)
+        }
+        for _ in 0..<2 {
+            for number in talk.files.indices {
+                precondition(pet.current == talk.files[number] && pet.delay == talk.delays[number])
+                pet.advance()
+            }
+        }
+        precondition(pet.state == "talk" && pet.index == 1)
+        pet.setHover(false)
+        settle()
+        precondition(pet.state == "idle" && pet.current == idle.files.first)
+        for number in talk.files.indices {
+            reset()
+            pet.setHover(true)
+            settle()
+            for _ in 0..<number { pet.advance() }
+            pet.finishInteraction()
+            settle()
+            precondition(pet.state == "dance" && pet.current == pet.clips["dance"]!.files.first)
+            pet.finishInteraction()
+            settle()
+            precondition(pet.state == "talk" && pet.current == talk.files.first)
+        }
+        print(style,"hover loops, mode selection and dance from every gesture passed")
+    }
     print("All interruptions, hover, click, drag, loop passed")
     exit(0)
 }

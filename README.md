@@ -1,17 +1,29 @@
 # 哈基米曼波鼠鼠 · Hachimi Mambo Mouse
 
-鼠标停一停，听鼠鼠比划着讲道理。想看它拍手、踢腿、交叉步再张开双臂？在 Mac 上点它一下，就能看完整的一支舞。
+把鼠标停在鼠鼠身上，看它眨眨眼，一边比划一边讲道理。在 Mac 上点它一下，它就会拍手、侧踢、走交叉步，最后张开双臂。
 
 | 想怎么玩 | 下载 | 适用环境 |
 | --- | --- | --- |
-| 悬停讲道理，单击跳完整舞蹈 | [Mac 独立版 5.0](https://github.com/conprour/hachimi-mambo-mouse/raw/refs/heads/main/mac/Shushu-Mac-5.0.zip) | Apple 芯片 Mac，macOS 13 或更高版本 |
+| 悬停讲道理，单击跳完整舞蹈 | [下载 Mac 5.1 正式版](https://github.com/conprour/hachimi-mambo-mouse/raw/refs/heads/main/mac/Shushu-Mac-5.1.zip) | Apple 芯片 Mac，macOS 13 或更高版本 |
 | 让鼠鼠陪你在 Codex 里工作，随时切换四种悬停动作 | [Codex 四版合集](https://github.com/conprour/hachimi-mambo-mouse/raw/refs/heads/main/codex/Shushu-Codex.zip) | 支持自定义桌宠的 Codex 桌面客户端 |
 
-两种桌宠可以独立使用。Mac 目录只提供最新的 5.0 版，Codex 四版可以同时安装。
+Mac 独立版和 Codex 桌宠可以单独使用。仓库只提供最新的 Mac 安装包，Codex 四版可以同时安装。
+
+## Mac 5.1 正式版
+
+**新版默认使用「原 GIF 讲解」。** 鼠鼠先笑着停顿，再眨眼、抬起一只手，接着摊开双手、轻捏指尖。讲解保留了原 GIF 的 107 帧和每帧的停留时间，一轮 13.4 秒。原图只拍到腹部，桌宠接上了原有的腿脚。
+
+<p align="center">
+  <a href="previews/mac-talk.gif"><img src="previews/mac-talk.gif" width="240" height="260" alt="鼠鼠眨眼、单手比划，再摊开双手讲道理"></a>
+</p>
+
+[查看讲解同步对照视频](previews/mac-talk.mp4) · 左边是原 GIF，右边是 Mac 5.1 桌宠。
+
+喜欢上一版的动作？右键单击鼠鼠，选择 **5.0 讲解** 即可切换，无需安装旧版。选择 **原 GIF 讲解** 可切回新版。每次启动默认使用新版，单击跳舞的动作和节奏保持不变。
 
 ## 跳舞预览
 
-| Mac 5.0 · 单击跳舞 | Codex 四版 · 工作时跳舞 |
+| Mac 5.1 · 单击跳舞 | Codex 四版 · 工作时跳舞 |
 | :---: | :---: |
 | [![Mac 单击后完整的拍手、侧踢、抬腿、交叉步和展臂动作](previews/mac-dance.gif)](previews/mac-dance.gif) | [![Codex 工作时循环播放的拍手、踢腿和展臂舞步](previews/working.gif)](previews/working.gif) |
 | 单击鼠鼠跳完一支舞，再点一次可中途停止。 | 开始工作时自动跳舞，四个版本共用这套动作。 |
@@ -19,14 +31,12 @@
 
 两张动图会自动循环，点击可单独查看。Mac 桌宠默认只跳一遍，想连续看可以右键选择 **循环跳舞**。
 
-## Mac 独立版 5.0
-
 [查看跳舞同步对照视频](previews/mac-dance.mp4) · 左边是原 GIF，右边是桌宠。完整舞蹈沿用原片的 167 帧和每一帧的时长，共 11.14 秒。原图边缘裁掉的脚和部分指尖做了补全。
 
-### 安装与启动
+## Mac 安装与使用
 
 1. 如果旧版正在运行，先右键单击鼠鼠，选择 **退出鼠鼠**。
-2. 下载并解压 `Shushu-Mac-5.0.zip`，把 **鼠鼠原舞版.app** 拖到「应用程序」。
+2. 下载并解压 [Shushu-Mac-5.1.zip](https://github.com/conprour/hachimi-mambo-mouse/raw/refs/heads/main/mac/Shushu-Mac-5.1.zip)，把 **鼠鼠原帧讲解版.app** 拖到「应用程序」。
 3. 双击应用。鼠鼠会出现在桌面右下角，可以拖到喜欢的位置。它没有单独的 Dock 图标，也不需要打开 Codex。
 
 应用采用本地签名，未经过 Apple 公证。如果 macOS 拦截首次启动，请先核实来源和下方的校验值。确认信任后，可在「系统设置 → 隐私与安全性」中查看该应用的打开选项。
@@ -35,7 +45,8 @@
 
 | 操作 | 效果 |
 | --- | --- |
-| 鼠标悬停 | 从单手比划过渡到双手摊开、指尖轻捏，移开后恢复待机 |
+| 鼠标悬停 | 循环讲解，移开后放下双手、恢复待机 |
+| 右键 → 原 GIF 讲解 / 5.0 讲解 | 切换悬停动作并立即预览，当前选项旁会显示勾号 |
 | 单击 | 跳一支完整的舞。跳舞中再次单击可停止 |
 | 跳舞时移开鼠标 | 继续跳完。结束时鼠标还在鼠鼠身上就接着讲道理，移开了就休息 |
 | 按住拖动 | 移动桌宠，松开后留在新位置 |
@@ -85,7 +96,7 @@ Codex 根据工作状态切换动作，悬停动作用 5 帧表现。[回到跳�
 shasum -a 256 -c SHA256SUMS
 ```
 
-[Mac 5.0 的 Swift 源码](mac/src/) 包含桌宠交互和舞蹈渲染。动画资源随应用打包。若要本地重新编译，安装 Xcode 命令行工具后，在仓库根目录执行以下命令。脚本会在 `mac/build/` 下解压资源、编译、签名并检查交互，不会替换「应用程序」中的桌宠。
+Mac 5.1 的 Swift 源码包括[桌宠交互](mac/src/main.swift)、[讲解动画](mac/src/Talk.swift)和[舞蹈动画](mac/src/Dance.swift)。动画资源随应用打包。若要本地重新编译，安装 Xcode 命令行工具后，在仓库根目录执行以下命令。脚本会在 `mac/build/` 下解压资源、编译、签名并检查交互，不会替换「应用程序」中的桌宠。
 
 ```sh
 bash mac/build.sh
