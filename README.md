@@ -9,6 +9,16 @@
 
 两种桌宠可以独立使用。Mac 目录只提供最新的 5.0 版，Codex 四版可以同时安装。
 
+## 跳舞预览
+
+| Mac 5.0 · 单击跳舞 | Codex 四版 · 工作时跳舞 |
+| :---: | :---: |
+| [![Mac 单击后完整的拍手、侧踢、抬腿、交叉步和展臂动作](previews/mac-dance.gif)](previews/mac-dance.gif) | [![Codex 工作时循环播放的拍手、踢腿和展臂舞步](previews/working.gif)](previews/working.gif) |
+| 单击鼠鼠跳完一支舞，再点一次可中途停止。 | 开始工作时自动跳舞，四个版本共用这套动作。 |
+| 完整原舞 · 167 帧 · 11.14 秒 | 精简舞步 · 6 帧 · 每轮 0.82 秒 |
+
+两张动图会自动循环，点击可单独查看。Mac 桌宠默认只跳一遍，想连续看可以右键选择 **循环跳舞**。
+
 ## Mac 独立版 5.0
 
 [查看跳舞同步对照视频](previews/mac-dance.mp4) · 左边是原 GIF，右边是桌宠。完整舞蹈沿用原片的 167 帧和每一帧的时长，共 11.14 秒。原图边缘裁掉的脚和部分指尖做了补全。
@@ -45,7 +55,7 @@
 | 原地蹦跳 | 张嘴、竖起手指再摊手 | 双手在胸前轻捏，向外摊开再收回 | 先单手比划，再摊开双手、轻捏指尖 |
 | [shushu](codex/shushu/) | [shushu-talk](codex/shushu-talk/) | [shushu-speech](codex/shushu-speech/) | [shushu-lecture](codex/shushu-lecture/) |
 
-四版共用[工作时的舞步](previews/working.gif)。Codex 根据工作状态切换动作，悬停动作用 5 帧表现。要单击播放 11.14 秒的原舞或循环跳舞，请使用 Mac 独立版。
+Codex 根据工作状态切换动作，悬停动作用 5 帧表现。[回到跳舞预览](#跳舞预览) 可对比两种桌宠的舞步。
 
 ### 安装与切换
 
