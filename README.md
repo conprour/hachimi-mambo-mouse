@@ -1,32 +1,32 @@
 # 哈基米曼波鼠鼠 · Hachimi Mambo Mouse
 
-把鼠标停在鼠鼠身上，看它眨眨眼，一边比划一边讲道理。在 Windows 或 Mac 上点它一下，它就会拍手、侧踢、走交叉步，最后张开双臂。
+把鼠标停在鼠鼠身上，看它眨眨眼，一边比划一边讲解。在 Windows 或 Mac 上点它一下，它就会拍手、侧踢、走交叉步，最后张开双臂。
 
 | 想怎么玩 | 下载 | 适用环境 |
 | --- | --- | --- |
-| 悬停讲道理，单击跳完整舞蹈 | [下载 Windows 5.1 预览版](https://github.com/conprour/hachimi-mambo-mouse/raw/refs/heads/main/windows/Shushu-Windows-x64-5.1.zip) | Windows 10（1703 起）或 Windows 11，x64 |
-| 悬停讲道理，单击跳完整舞蹈 | [下载 Mac 5.1 正式版](https://github.com/conprour/hachimi-mambo-mouse/raw/refs/heads/main/mac/Shushu-Mac-5.1.zip) | Apple 芯片 Mac，macOS 13 或更高版本 |
+| 悬停讲解，单击跳完整舞蹈 | [下载 Windows 5.1 正式版](https://github.com/conprour/hachimi-mambo-mouse/raw/refs/heads/main/windows/Shushu-Windows-x64-5.1.zip) | Windows 10（1703 起）或 Windows 11，x64 |
+| 悬停讲解，单击跳完整舞蹈 | [下载 Mac 5.1 正式版](https://github.com/conprour/hachimi-mambo-mouse/raw/refs/heads/main/mac/Shushu-Mac-5.1.zip) | Apple 芯片 Mac，macOS 13 或更高版本 |
 | 让鼠鼠陪你在 Codex 里工作，随时切换四种悬停动作 | [Codex 四版合集](https://github.com/conprour/hachimi-mambo-mouse/raw/refs/heads/main/codex/Shushu-Codex.zip) | 支持自定义桌宠的 Codex 桌面客户端 |
 
 Windows 和 Mac 独立版都可以单独运行，无需安装 Codex。Codex 四版可以同时安装。
 
-## Windows 5.1 预览版
+## Windows 5.1 正式版
 
 1. 下载 [Shushu-Windows-x64-5.1.zip](https://github.com/conprour/hachimi-mambo-mouse/raw/refs/heads/main/windows/Shushu-Windows-x64-5.1.zip)，右键选择 **全部解压**。
 2. 双击 **Shushu.exe**，鼠鼠会出现在主屏幕右下角。动画已内置，不需要安装其他运行库。
-3. 把鼠标停在鼠鼠身上看它讲道理，单击跳舞，再点一次停止。按住左键可拖动，右键可切换讲解、大小或循环跳舞。
+3. 把鼠标停在鼠鼠身上看它讲解，单击跳舞，再点一次停止。按住左键可拖动，右键可切换讲解、大小或循环跳舞。
 4. 右键选择 **退出鼠鼠** 即可关闭。下次仍然双击 **Shushu.exe**。卸载时退出并删除解压后的文件即可。
 
 程序未做代码签名。若 Windows 提示发布者未知，先核实下载来源和 [SHA-256 校验值](SHA256SUMS)，只运行你信任的文件。
 
-Windows 版复用 Mac 5.1 的全身动画、帧时长和收手过渡。下方动图取自 Mac 版，两端使用同一套动画。Windows 版暂列为预览版，尚未在实体 Windows 桌面上手动验收。
+Windows 版复用 Mac 5.1 的全身动画、帧时长和收手过渡。下方动图取自 Mac 版，两端使用同一套动画。
 
 ## Mac 5.1 正式版
 
 **新版默认使用「原 GIF 讲解」。** 鼠鼠先笑着停顿，再眨眼、抬起一只手，接着摊开双手、轻捏指尖。讲解保留了原 GIF 的 107 帧和每帧的停留时间，一轮 13.4 秒。原图只拍到腹部，桌宠接上了原有的腿脚。
 
 <p align="center">
-  <a href="previews/mac-talk.gif"><img src="previews/mac-talk.gif" width="240" height="260" alt="鼠鼠眨眼、单手比划，再摊开双手讲道理"></a>
+  <a href="previews/mac-talk.gif"><img src="previews/mac-talk.gif" width="240" height="260" alt="鼠鼠眨眼、单手比划，再摊开双手讲解"></a>
 </p>
 
 [查看讲解同步对照视频](previews/mac-talk.mp4) · 左边是原 GIF，右边是 Mac 5.1 桌宠。
@@ -60,13 +60,13 @@ Windows 版复用 Mac 5.1 的全身动画、帧时长和收手过渡。下方动
 | 鼠标悬停 | 循环讲解，移开后放下双手、恢复待机 |
 | 右键 → 原 GIF 讲解 / 5.0 讲解 | 切换悬停动作并立即预览，当前选项旁会显示勾号 |
 | 单击 | 跳一支完整的舞。跳舞中再次单击可停止 |
-| 跳舞时移开鼠标 | 继续跳完。结束时鼠标还在鼠鼠身上就接着讲道理，移开了就休息 |
+| 跳舞时移开鼠标 | 继续跳完。结束时鼠标还在鼠鼠身上就接着讲解，移开了就休息 |
 | 按住拖动 | 移动桌宠，松开后留在新位置 |
 | 右键 → 循环跳舞 | 连续播放，再选一次取消循环 |
 | 右键 → 切换大小 | 在标准和小号之间切换 |
 | 右键 → 退出鼠鼠 | 关闭应用 |
 
-在 Mac 上按住 **Control** 再单击也能打开菜单。菜单还可以直接选择讲道理、跳一支舞、休息、打招呼、蹦一下、摊手、打拍子、仔细看和泄气。
+在 Mac 上按住 **Control** 再单击也能打开菜单。你还可以从菜单让鼠鼠开始讲解、跳舞、休息、打招呼、蹦一下、摊手、打拍子、仔细看或泄气。
 
 ## Codex 内置桌宠
 
@@ -74,7 +74,7 @@ Windows 版复用 Mac 5.1 的全身动画、帧时长和收手过渡。下方动
 
 | 鼠鼠 | 鼠鼠·讲道理 | 鼠鼠·演讲版 | 鼠鼠·单手到双手 |
 | :---: | :---: | :---: | :---: |
-| ![原地蹦跳](previews/shushu.gif) | ![单手讲道理](previews/shushu-talk.gif) | ![双手演讲](previews/shushu-speech.gif) | ![单手转双手](previews/shushu-lecture.gif) |
+| ![原地蹦跳](previews/shushu.gif) | ![单手讲解](previews/shushu-talk.gif) | ![双手演讲](previews/shushu-speech.gif) | ![单手转双手](previews/shushu-lecture.gif) |
 | 原地蹦跳 | 张嘴、竖起手指再摊手 | 双手在胸前轻捏，向外摊开再收回 | 先单手比划，再摊开双手、轻捏指尖 |
 | [shushu](codex/shushu/) | [shushu-talk](codex/shushu-talk/) | [shushu-speech](codex/shushu-speech/) | [shushu-lecture](codex/shushu-lecture/) |
 
