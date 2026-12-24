@@ -1,0 +1,35 @@
+name: Windows pet smoke test
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'windows/*.zip'
+      - '.github/workflows/windows.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: windows-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check ZIP, decode all sprites and render layered window
+        shell: pwsh
+        run: |
+          $zip = 'windows/Shushu-Windows-x64-5.1.zip'
+          $digest = (Get-FileHash $zip -Algorithm SHA256).Hash
+          if ((Get-Content SHA256SUMS) -notcontains "$digest  $zip") { throw 'Checksum mismatch' }
+          Expand-Archive $zip -DestinationPath unpacked
+          $exe = (Resolve-Path unpacked/Shushu.exe).Path
+          $check = Start-Process $exe -ArgumentList '--check' -PassThru -Wait
+          if ($check.ExitCode -ne 0) { throw "Self-test failed with code $($check.ExitCode)" }
+          $pet = Start-Process $exe -PassThru
+          try {
+            Start-Sleep -Seconds 5
+            $pet.Refresh()
+            if ($pet.HasExited -or !$pet.Responding) { throw 'Startup failed' }
+          } finally {
+            if (!$pet.HasExited) { $pet.Kill() }
+          }
